@@ -96,7 +96,7 @@ void queue_to_show(Queue *q)
     }
 }
 
-int show_file(const char *name)
+int show_file(char *name)
 {
     FILE *file = fopen(name, "r");
     if (file == NULL) {
@@ -210,7 +210,7 @@ int main(int argc, char *argv[])
         fputs("Неотсортированная последовательность\n", file);
         write_queue_to_file(file, &q);
 
-        const char *title;
+        char *title;
         if (choice == 1) {
             selection_sort(&q);
             title = "Отсортированная последовательность методом прямого выбора";

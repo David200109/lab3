@@ -14,8 +14,8 @@ typedef struct {
 
 int queue_push(Queue *q, int value);
 int queue_pop(Queue *q);
-int queue_front(const Queue *q);
-int queue_back(const Queue *q);
+int queue_front(Queue *q);
+int queue_back(Queue *q);
 void queue_move(Queue *from, Queue *to);
 
 #endif

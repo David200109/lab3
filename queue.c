@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "queue.h"
 
-static void add_back(Queue *q, OBJ *item)
+void add_back(Queue *q, OBJ *item)
 {
     item->next = NULL;
     if (q->back == NULL) {
@@ -24,7 +24,7 @@ int queue_push(Queue *q, int value)
     return 0;
 }
 
-static void remove_front(Queue *q)
+void remove_front(Queue *q)
 {
     q->front = q->front->next;
     if (q->front == NULL) {
@@ -45,12 +45,12 @@ int queue_pop(Queue *q)
     return value;
 }
 
-int queue_front(const Queue *q)
+int queue_front(Queue *q)
 {
     return q->front == NULL ? 0 : q->front->data;
 }
 
-int queue_back(const Queue *q)
+int queue_back(Queue *q)
 {
     return q->back == NULL ? 0 : q->back->data;
 }
