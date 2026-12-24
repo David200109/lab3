@@ -3,11 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <limits.h>
-#ifdef _WIN32
 #include <windows.h>
-#else
-#include <time.h>
-#endif
 #include "queue.h"
 #include "sort.h"
 
@@ -121,14 +117,10 @@ int show_file(char *name)
 
 double time_ms(void)
 {
-#ifdef _WIN32
     LARGE_INTEGER count, frequency;
     QueryPerformanceFrequency(&frequency);
     QueryPerformanceCounter(&count);
     return 1000.0 * count.QuadPart / frequency.QuadPart;
-#else
-    return 1000.0 * clock() / CLOCKS_PER_SEC;
-#endif
 }
 
 // Скрипт передаёт две одинаковые строки для каждого замера.
@@ -156,10 +148,8 @@ int benchmark(void)
 
 int main(int argc, char *argv[])
 {
-#ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
-#endif
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {
         return show_file(argv[2]);
     }
