@@ -68,7 +68,9 @@ int queue_from_stream(FILE *stream, Queue *q)
             if (ch != '\n' && ch != EOF) {
                 clear_input(stream);
             }
-            queue_clear(q);
+            while (q->size > 0) {
+                queue_pop(q);
+            }
             return 1;
         }
     }
@@ -129,23 +131,24 @@ double time_ms(void)
 // Скрипт передаёт две одинаковые строки для каждого замера.
 int benchmark(void)
 {
-    Queue first = {0};
-    Queue second = {0};
-    while (queue_from_stream(stdin, &first) == 0) {
-        if (queue_from_stream(stdin, &second) != 0) {
-            queue_clear(&first);
-            return 1;
-        }
+    Queue q = {0};
+    int method = 1;
+    while (queue_from_stream(stdin, &q) == 0) {
         double start = time_ms();
-        selection_sort(&first);
-        double middle = time_ms();
-        quick_sort(&second);
-        double end = time_ms();
-        printf("%.6f %.6f\n", middle - start, end - middle);
-        queue_clear(&first);
-        queue_clear(&second);
+        if (method == 1) {
+            selection_sort(&q);
+            printf("%.6f ", time_ms() - start);
+            method = 2;
+        } else {
+            quick_sort(&q);
+            printf("%.6f\n", time_ms() - start);
+            method = 1;
+        }
+        while (q.size > 0) {
+            queue_pop(&q);
+        }
     }
-    return !feof(stdin);
+    return !feof(stdin) || method != 1;
 }
 
 int main(int argc, char *argv[])
@@ -199,7 +202,9 @@ int main(int argc, char *argv[])
         FILE *file = fopen("result.txt", "w");
         if (file == NULL) {
             printf("Ошибка открытия файла\n");
-            queue_clear(&q);
+            while (q.size > 0) {
+                queue_pop(&q);
+            }
             continue;
         }
         fputs("Неотсортированная последовательность\n", file);

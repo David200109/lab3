@@ -64,10 +64,3 @@ void queue_move(Queue *from, Queue *to)
         add_back(to, item);
     }
 }
-
-void queue_clear(Queue *q)
-{
-    while (q->size > 0) {
-        queue_pop(q);
-    }
-}

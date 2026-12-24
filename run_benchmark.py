@@ -1,7 +1,6 @@
 import random
 import statistics
 import subprocess
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 
@@ -9,7 +8,7 @@ import matplotlib.pyplot as plt
 def measure(numbers, repeats):
     line = " ".join(map(str, numbers)) + "\n"
     result = subprocess.run(
-        [str(Path("lab3.exe").resolve()), "--benchmark"],
+        ["./lab3.exe", "--benchmark"],
         input=line * (2 * repeats), text=True, capture_output=True, check=True
     )
     selection = []
@@ -49,9 +48,6 @@ for n in small_sizes:
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 plot(ax1, big_sizes, big_times, "Большие очереди (500–5000)")
 plot(ax2, small_sizes, small_times, "Малые очереди (5–200)")
-plt.tight_layout(rect=(0, 0.1, 1, 1))
-fig.text(0.5, 0.04, "Прямой выбор каждый раз ищет минимум во всём остатке очереди. "
-         "Хоар делит очередь опорным значением и сортирует части отдельно.",
-         ha="center", fontsize=10)
+plt.tight_layout()
 plt.savefig("graph.png", dpi=150)
 plt.show()
