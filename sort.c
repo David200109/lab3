@@ -5,19 +5,18 @@ void selection_sort(Queue *q)
 {
     Queue sorted = {0};
     while (q->size > 0) {
-        Queue min = {0};
-        Queue rest = {0};
-        queue_move(q, &min);
-        while (q->size > 0) {
-            if (queue_front(q) < queue_front(&min)) {
-                queue_move(&min, &rest);
-                queue_move(q, &min);
+        int n = q->size;
+        int min = queue_pop(q);
+        for (int i = 1; i < n; i++) {
+            int value = queue_pop(q);
+            if (value < min) {
+                queue_push(q, min);
+                min = value;
             } else {
-                queue_move(q, &rest);
+                queue_push(q, value);
             }
         }
-        queue_move(&min, &sorted);
-        *q = rest;
+        queue_push(&sorted, min);
     }
     *q = sorted;
 }
@@ -31,19 +30,21 @@ void quick_sort(Queue *q)
     Queue less = {0};
     Queue equal = {0};
     Queue greater = {0};
-    for (int i = 0; i < (q->size + 1) / 2; i++) {
-        queue_move(q, q);
+    int middle = (q->size + 1) / 2;
+    for (int i = 0; i < middle; i++) {
+        int value = queue_pop(q);
+        queue_push(q, value);
     }
     int pivot = queue_back(q);
 
     while (q->size > 0) {
-        int value = queue_front(q);
+        int value = queue_pop(q);
         if (value < pivot) {
-            queue_move(q, &less);
+            queue_push(&less, value);
         } else if (value > pivot) {
-            queue_move(q, &greater);
+            queue_push(&greater, value);
         } else {
-            queue_move(q, &equal);
+            queue_push(&equal, value);
         }
     }
     quick_sort(&less);
@@ -51,9 +52,11 @@ void quick_sort(Queue *q)
 
     *q = less;
     while (equal.size > 0) {
-        queue_move(&equal, q);
+        int value = queue_pop(&equal);
+        queue_push(q, value);
     }
     while (greater.size > 0) {
-        queue_move(&greater, q);
+        int value = queue_pop(&greater);
+        queue_push(q, value);
     }
 }

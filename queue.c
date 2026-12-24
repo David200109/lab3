@@ -1,8 +1,15 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include "queue.h"
 
-void add_back(Queue *q, OBJ *item)
+void queue_push(Queue *q, int value)
 {
+    OBJ *item = malloc(sizeof(OBJ));
+    if (item == NULL) {
+        fprintf(stderr, "Недостаточно памяти\n");
+        exit(1);
+    }
+    item->data = value;
     item->next = NULL;
     if (q->back == NULL) {
         q->front = item;
@@ -13,26 +20,6 @@ void add_back(Queue *q, OBJ *item)
     q->size++;
 }
 
-int queue_push(Queue *q, int value)
-{
-    OBJ *item = malloc(sizeof(OBJ));
-    if (item == NULL) {
-        return 1;
-    }
-    item->data = value;
-    add_back(q, item);
-    return 0;
-}
-
-void remove_front(Queue *q)
-{
-    q->front = q->front->next;
-    if (q->front == NULL) {
-        q->back = NULL;
-    }
-    q->size--;
-}
-
 int queue_pop(Queue *q)
 {
     if (q->front == NULL) {
@@ -40,27 +27,19 @@ int queue_pop(Queue *q)
     }
     OBJ *item = q->front;
     int value = item->data;
-    remove_front(q);
+    q->front = item->next;
+    if (q->front == NULL) {
+        q->back = NULL;
+    }
+    q->size--;
     free(item);
     return value;
 }
 
-int queue_front(Queue *q)
-{
-    return q->front == NULL ? 0 : q->front->data;
-}
-
 int queue_back(Queue *q)
 {
-    return q->back == NULL ? 0 : q->back->data;
-}
-
-// Переносим первый узел в конец очереди без повторного выделения памяти.
-void queue_move(Queue *from, Queue *to)
-{
-    if (from->front != NULL) {
-        OBJ *item = from->front;
-        remove_front(from);
-        add_back(to, item);
+    if (q->back == NULL) {
+        return 0;
     }
+    return q->back->data;
 }

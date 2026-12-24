@@ -64,7 +64,7 @@ int queue_from_stream(FILE *stream, Queue *q)
             }
             ch = fgetc(stream);
         }
-        if (error || (ch != EOF && !isspace(ch)) || queue_push(q, (int)value) != 0) {
+        if (error || (ch != EOF && !isspace(ch))) {
             if (ch != '\n' && ch != EOF) {
                 clear_input(stream);
             }
@@ -73,18 +73,21 @@ int queue_from_stream(FILE *stream, Queue *q)
             }
             return 1;
         }
+        queue_push(q, (int)value);
     }
     return q->size == 0;
 }
 
 void write_queue_to_file(FILE *file, Queue *q)
 {
-    for (int i = 0; i < q->size; i++) {
+    int n = q->size;
+    for (int i = 0; i < n; i++) {
+        int value = queue_pop(q);
         if (i > 0) {
             fputc(' ', file);
         }
-        fprintf(file, "%d", queue_front(q));
-        queue_move(q, q);
+        fprintf(file, "%d", value);
+        queue_push(q, value);
     }
     fputc('\n', file);
 }
