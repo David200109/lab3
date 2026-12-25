@@ -126,6 +126,8 @@ double time_ms(void)
 // Скрипт передаёт две одинаковые строки для каждого замера.
 int benchmark(void)
 {
+
+    
     Queue q = {0};
     int method = 1;
     while (queue_from_stream(stdin, &q) == 0) {
