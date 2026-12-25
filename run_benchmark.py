@@ -48,6 +48,17 @@ for n in small_sizes:
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 plot(ax1, big_sizes, big_times, "Большие очереди (500–5000)")
 plot(ax2, small_sizes, small_times, "Малые очереди (5–200)")
+ax2.set_xticks([5, 25, 50, 75, 100, 125, 150, 175, 200])
+
+# Увеличиваем первые четыре точки. Переводим миллисекунды в микросекунды.
+zoom = ax2.inset_axes([0.10, 0.40, 0.44, 0.37])
+zoom.plot(small_sizes[:4], [a * 1000 for a, b in small_times[:4]], "o-")
+zoom.plot(small_sizes[:4], [b * 1000 for a, b in small_times[:4]], "s-")
+zoom.set_xticks(small_sizes[:4])
+zoom.set_title("5–20 чисел · время в мкс", fontsize=10)
+zoom.tick_params(labelsize=9)
+zoom.grid(alpha=0.3)
+
 plt.tight_layout()
 plt.savefig("graph.png", dpi=150)
 plt.show()
