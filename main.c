@@ -178,7 +178,7 @@ int main(int argc, char *argv[])
             break;
         }
         if (choice == 3) {
-            if (system("uv run --with matplotlib python run_benchmark.py") != 0) {
+            if (system("uv run --offline --with matplotlib python run_benchmark.py") != 0) {
                 printf("Ошибка при построении графиков\n");
             }
             continue;
